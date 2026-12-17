@@ -1,4 +1,4 @@
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/16/26 20:58:17 Page 1
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/16/26 21:31:51 Page 1
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
 C o m p i l a t i o n
 
@@ -54,67 +54,57 @@ C o m p i l a t i o n
   83     B        'Yearly Budget (USD)' /1000000/
   84     S_max(l) 'Maximum storage capacity at each location' /'Bear Lake' 0, Hyrum 0, Porcupine 0/;
   85   
-  86  display t, l, O, S_beg, p, C, B, S_max;
+  86  * Define Variables
+  87  Variables
+  88  X(t,l) 'The amount of water to buy each month at each location',
+  89  Z 'Total amount of water delivered to the bird refuge in september',
+  90  H(t,l) 'Cumulative purchased water held at time and location';
+  91   
+  92  * Non-negativity
+  93  Positive Variable X(t,l);
+  94   
+  95  * Define Equations
+  96  Equations
+  97   
+  98  * Define Objective Function
+  99  water_held(t) 'The cumulative purchased water held'
+ 100  obj_func(l) 'The objective function'
+ 101   
+ 102  *Define Constraints
+ 103  purchase_limit(t,l) 'The monthly purchase limit'
+ 104  budget_limit(t) 'The total budget limit'
+ 105  reservoir_capacity(t,l) 'The beginning of month reservoir capacity limit';
+ 106   
+ 107   
+ 108  * Objective Function
+ 109  water_held(t).. sum(l, X(t,l)) =E= H(t,l);
+****                                          $149
+**** 149  Uncontrolled set entered as constant
+ 110  obj_func(l).. sum(l, H('sep',l)) =E= Z;
+****                     $125
+**** 125  Set is under control already
+ 111   
+ 112  * Constraints
+ 113  purchase_limit(t,l).. X(t,l) =L= C*O(t,l);
+ 114  budget_limit(t).. sum(l, X(t,l))*p(t) =L= B;
+ 115  reservoir_capacity(t,l).. H(t,l) =L= max(0, S_max(l) - S_beg(t,l));
+ 116   
+ 117  * Create Model
+ 118  Model MBRM /all/;
+ 119   
+ 120  *Solve Model
+ 121  Solve MBRM using LP maximizing Z;
+****                                  $257
+**** 257  Solve statement not checked because of previous errors
+ 122   
+ 123   
+ 124   
+ 125  display t, l, O, S_beg, p, C, B, S_max;
+
+**** 3 ERROR(S)   0 WARNING(S)
 
 
-COMPILATION TIME     =        1.830 SECONDS      3 MB  54.4.0 9a60ae27 DAX-DAC
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/16/26 20:58:17 Page 2
-G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
-E x e c u t i o n
-
-
-----     86 SET t  month
-
-jan ,    feb ,    mar ,    apr ,    may ,    jun ,    july,    aug ,    sep 
-
-
-----     86 SET l  location of water
-
-Bear Lake,    Hyrum    ,    Porcupine
-
-
-----     86 PARAMETER O  Outflow from location l in month t
-
-       Bear Lake       Hyrum   Porcupine
-
-jan        1.000       1.000       1.000
-feb        2.000       2.000       2.000
-mar        3.000       3.000       3.000
-apr        4.000       4.000       4.000
-may        5.000       5.000       5.000
-jun        6.000       6.000       6.000
-july       7.000       7.000       7.000
-aug        8.000       8.000       8.000
-sep        9.000       9.000       9.000
-
-
-----     86 PARAMETER S_beg  Beginning of month storage at location l in month t
-
-       Bear Lake       Hyrum   Porcupine
-
-jan    99999.000   99999.000   99999.000
-feb    99999.000   99999.000   99999.000
-mar    99999.000   99999.000   99999.000
-apr    99999.000   99999.000   99999.000
-may    99999.000   99999.000   99999.000
-jun    99999.000   99999.000   99999.000
-july   99999.000   99999.000   99999.000
-aug    99999.000   99999.000   99999.000
-sep    99999.000   99999.000   99999.000
-
-
-----     86 PARAMETER p  Price per unit of water in month t (USD)
-
-jan  400.000,    feb  400.000,    mar  400.000,    apr  400.000,    may  400.000,    jun  400.000,    july 400.000,    aug  400.000,    sep  400.000
-
-
-----     86 PARAMETER C                    =        0.150  Purchasable fraction of outflow
-            PARAMETER B                    =  1000000.000  Yearly Budget (USD)
-
-----     86 PARAMETER S_max  Maximum storage capacity at each location
-
-                      ( ALL       0.000 )
-
+COMPILATION TIME     =        1.776 SECONDS      3 MB  54.4.0 9a60ae27 DAX-DAC
 
 
 USER: Course License                                 G260818+0003Ac-GEN
@@ -126,3 +116,5 @@ USER: Course License                                 G260818+0003Ac-GEN
 
 Input      /Users/ammonwallace/OneDrive - USU/2026-2027/Fall 2026/Engineering Systems Analysis/MBRM/MBRM.gms
 Output     /Users/ammonwallace/OneDrive - USU/2026-2027/Fall 2026/Engineering Systems Analysis/MBRM/MBRM.lst
+
+**** USER ERROR(S) ENCOUNTERED

@@ -83,4 +83,43 @@ Parameters
    B        'Yearly Budget (USD)' /1000000/
    S_max(l) 'Maximum storage capacity at each location' /'Bear Lake' 0, Hyrum 0, Porcupine 0/;
 
+* Define Variables 
+Variables
+X(t,l) 'The amount of water to buy each month at each location',
+Z 'Total amount of water delivered to the bird refuge in september',
+H(t,l) 'Cumulative purchased water held at time and location';
+
+* Non-negativity 
+Positive Variable X(t,l); 
+
+* Define Equations
+Equations
+
+* Define Objective Function
+water_held(t) 'The cumulative purchased water held'
+obj_func(l) 'The objective function'
+
+*Define Constraints
+purchase_limit(t,l) 'The monthly purchase limit'
+budget_limit(t) 'The total budget limit'
+reservoir_capacity(t,l) 'The beginning of month reservoir capacity limit';
+
+
+* Objective Function
+water_held(t).. sum(l, X(t,l)) =E= H(t,l);
+obj_func(l).. sum(l, H('sep',l)) =E= Z;
+
+* Constraints
+purchase_limit(t,l).. X(t,l) =L= C*O(t,l);
+budget_limit(t).. sum(l, X(t,l))*p(t) =L= B;
+reservoir_capacity(t,l).. H(t,l) =L= max(0, S_max(l) - S_beg(t,l));
+
+* Create Model
+Model MBRM /all/;
+
+*Solve Model
+Solve MBRM using LP maximizing Z;
+
+
+
 display t, l, O, S_beg, p, C, B, S_max;
