@@ -43,7 +43,9 @@ Parameters
    S_beg(t,l) 'Beginning of month storage at location l in month t'
    p(t)       'Price per unit of water in month t (USD)';
 
-* Cross-platform Excel import using GAMS Connect (works on both Windows and macOS)
+* Cross-platform Excel import using GAMS Connect; works on both Windows and macOS.
+* (AI-Gemini helped me figure how to make this compatable for macOS and mindows)
+
 $onEmbeddedCode Connect:
 - ExcelReader:
     file: Input Data/input_data_1yr.xlsx
@@ -81,9 +83,9 @@ $offEmbeddedCode
 Parameters
    C        'Purchasable fraction of outflow' /0.15/
    B        'Yearly Budget (USD)' /1000000/
-   S_max(l) 'Maximum storage capacity at each location' /'Bear Lake' 0, Hyrum 0, Porcupine 0/;
+   S_max(l) 'Maximum storage capacity at each location' /'Bear Lake' 100, Hyrum 100, Porcupine 100/;
 
-* Alias for cumulative time summation
+* Alias for cumulative time summation (AI-Gemini helped me figure out this alias part)
 Alias(t, tau);
 
 * Define Variables 

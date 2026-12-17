@@ -1,6 +1,6 @@
 ## Ammon
 - [] find $/ac-ft of water during each month
-- [] build the water model
+- [x] build the water model
 - [] Put the results in the report
 ### After model
 - [] Write Thesis
@@ -14,4 +14,4 @@
 - [] upload the github repo to hydroshare
 
 ### Code
-- [] Figure out how to import from excel into gams
+- [x] Figure out how to import from excel into gams
