@@ -81,7 +81,7 @@ $offEmbeddedCode
 
 * Scalar and location parameters
 Parameters
-   C(l)        'Purchasable fraction of outflow per location' /'Bear Lake' 0.3, Hyrum 0.2, Porcupine 0.1/
+   C(l)        'Purchasable fraction of outflow per location' /'Bear Lake' 0.4, Hyrum 0.2, Porcupine 0.1/
    B        'Yearly Budget (USD)' /1000000/
    S_max(l) 'Maximum storage capacity at each location' /'Bear Lake' 100, Hyrum 100, Porcupine 100/;
 
