@@ -32,12 +32,55 @@ Date:        December 2026
 $offtext
 
 
-* Define Sets
+* Define Sets (populated from Excel)
 Sets
-t month /t1*t9/
-l location of water /BL, Por, Hyrum/;
+   t 'month'
+   l 'location of water';
 
+* Declare Excel-imported Parameters
 Parameters
-C purchasable fraction of outflow /0.15/,
-B Yearly Budget (USD) /1000000/,
-S_max(l) Maximum storage capacity at each location /BL 0, Por 0, Hyrum 0/;
+   O(t,l)     'Outflow from location l in month t'
+   S_beg(t,l) 'Beginning of month storage at location l in month t'
+   p(t)       'Price per unit of water in month t (USD)';
+
+* Cross-platform Excel import using GAMS Connect (works on both Windows and macOS)
+$onEmbeddedCode Connect:
+- ExcelReader:
+    file: Input Data/input_data_1yr.xlsx
+    symbols:
+      - name: t
+        type: set
+        range: time!A1
+        rowDimension: 1
+        columnDimension: 0
+      - name: l
+        type: set
+        range: locations!A1
+        rowDimension: 1
+        columnDimension: 0
+      - name: O
+        type: par
+        range: outflow!A1
+        rowDimension: 1
+        columnDimension: 1
+      - name: S_beg
+        type: par
+        range: storage!A1
+        rowDimension: 1
+        columnDimension: 1
+      - name: p
+        type: par
+        range: cost!A1
+        rowDimension: 1
+        columnDimension: 0
+- GAMSWriter:
+    symbols: all
+$offEmbeddedCode
+
+* Scalar and location parameters
+Parameters
+   C        'Purchasable fraction of outflow' /0.15/
+   B        'Yearly Budget (USD)' /1000000/
+   S_max(l) 'Maximum storage capacity at each location' /'Bear Lake' 0, Hyrum 0, Porcupine 0/;
+
+display t, l, O, S_beg, p, C, B, S_max;

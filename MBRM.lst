@@ -1,0 +1,128 @@
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/16/26 20:58:17 Page 1
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+C o m p i l a t i o n
+
+
+      ================================================================================
+      Model:       Migratory Bird Refuge Model (MBRM)
+      Reservoirs:   Bear Lake, Porcupine, Hyrum (l)
+      Time Step:   Monthly (t) through September
+       
+      Objective:
+        Maximize total supplemental water held and delivered to the bird refuge
+        in September by optimizing monthly purchases X(t,l) across locations.
+       
+      Key Assumptions & Modeling Notes:
+        1. Storage Timing:
+           Storage readings S_beg(t,l) represent observed beginning-of-month
+           reservoir storage prior to monthly purchases.
+        2. Held Until September:
+           Purchased water X(t,l) is retained in storage rather than released
+           month-by-month, accumulating as H(t,l) = sum(tau <= t, X(tau,l))
+           until September release.
+        3. Inflow / Capacity Handling:
+           Because explicit reservoir inflow data are unavailable, physical
+           headroom at the start of each month is approximated as:
+             rem_cap(t,l) = max(0, S_max(l) - S_beg(t,l))
+           Cumulative held purchases cannot exceed rem_cap(t,l).
+        4. Operational & Budget Constraints:
+           - Monthly purchase cap: X(t,l) <= C * O(t,l)   (C as decimal fraction)
+           - Total budget cap:     sum((t,l), p(t,l) * X(t,l)) <= B
+           - Non-negativity:       X(t,l) >= 0
+       
+      Author:      Ammon Wallace, Maddie Witte 
+      Date:        December 2026
+      ================================================================================
+  33   
+  34   
+  35  * Define Sets (populated from Excel)
+  36  Sets
+  37     t 'month'
+  38     l 'location of water';
+  39   
+  40  * Declare Excel-imported Parameters
+  41  Parameters
+  42     O(t,l)     'Outflow from location l in month t'
+  43     S_beg(t,l) 'Beginning of month storage at location l in month t'
+  44     p(t)       'Price per unit of water in month t (USD)';
+  45   
+  46  * Cross-platform Excel import using GAMS Connect (works on both Windows and macOS)
+  79   
+  80  * Scalar and location parameters
+  81  Parameters
+  82     C        'Purchasable fraction of outflow' /0.15/
+  83     B        'Yearly Budget (USD)' /1000000/
+  84     S_max(l) 'Maximum storage capacity at each location' /'Bear Lake' 0, Hyrum 0, Porcupine 0/;
+  85   
+  86  display t, l, O, S_beg, p, C, B, S_max;
+
+
+COMPILATION TIME     =        1.830 SECONDS      3 MB  54.4.0 9a60ae27 DAX-DAC
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/16/26 20:58:17 Page 2
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+E x e c u t i o n
+
+
+----     86 SET t  month
+
+jan ,    feb ,    mar ,    apr ,    may ,    jun ,    july,    aug ,    sep 
+
+
+----     86 SET l  location of water
+
+Bear Lake,    Hyrum    ,    Porcupine
+
+
+----     86 PARAMETER O  Outflow from location l in month t
+
+       Bear Lake       Hyrum   Porcupine
+
+jan        1.000       1.000       1.000
+feb        2.000       2.000       2.000
+mar        3.000       3.000       3.000
+apr        4.000       4.000       4.000
+may        5.000       5.000       5.000
+jun        6.000       6.000       6.000
+july       7.000       7.000       7.000
+aug        8.000       8.000       8.000
+sep        9.000       9.000       9.000
+
+
+----     86 PARAMETER S_beg  Beginning of month storage at location l in month t
+
+       Bear Lake       Hyrum   Porcupine
+
+jan    99999.000   99999.000   99999.000
+feb    99999.000   99999.000   99999.000
+mar    99999.000   99999.000   99999.000
+apr    99999.000   99999.000   99999.000
+may    99999.000   99999.000   99999.000
+jun    99999.000   99999.000   99999.000
+july   99999.000   99999.000   99999.000
+aug    99999.000   99999.000   99999.000
+sep    99999.000   99999.000   99999.000
+
+
+----     86 PARAMETER p  Price per unit of water in month t (USD)
+
+jan  400.000,    feb  400.000,    mar  400.000,    apr  400.000,    may  400.000,    jun  400.000,    july 400.000,    aug  400.000,    sep  400.000
+
+
+----     86 PARAMETER C                    =        0.150  Purchasable fraction of outflow
+            PARAMETER B                    =  1000000.000  Yearly Budget (USD)
+
+----     86 PARAMETER S_max  Maximum storage capacity at each location
+
+                      ( ALL       0.000 )
+
+
+
+USER: Course License                                 G260818+0003Ac-GEN
+      Utah State University                                     DCE5615
+      License for teaching and research at degree granting institutions
+
+
+**** FILE SUMMARY
+
+Input      /Users/ammonwallace/OneDrive - USU/2026-2027/Fall 2026/Engineering Systems Analysis/MBRM/MBRM.gms
+Output     /Users/ammonwallace/OneDrive - USU/2026-2027/Fall 2026/Engineering Systems Analysis/MBRM/MBRM.lst
