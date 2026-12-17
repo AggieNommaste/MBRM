@@ -81,7 +81,7 @@ $offEmbeddedCode
 
 * Scalar and location parameters
 Parameters
-   C        'Purchasable fraction of outflow' /0.15/
+   C(l)        'Purchasable fraction of outflow per location' /'Bear Lake' 0.3, Hyrum 0.2, Porcupine 0.1/
    B        'Yearly Budget (USD)' /1000000/
    S_max(l) 'Maximum storage capacity at each location' /'Bear Lake' 100, Hyrum 100, Porcupine 100/;
 
@@ -110,7 +110,7 @@ water_held(t,l).. H(t,l) =E= sum(tau$(ord(tau) <= ord(t)), X(tau,l));
 obj_func..        Z =E= sum(l, H('sep',l));
 
 * Constraints
-purchase_limit(t,l)..     X(t,l) =L= C * O(t,l);
+purchase_limit(t,l)..     X(t,l) =L= C(l) * O(t,l);
 budget_limit..            sum((t,l), p(t) * X(t,l)) =L= B;
 reservoir_capacity(t,l).. H(t,l) =L= max(0, S_max(l) - S_beg(t,l));
 
