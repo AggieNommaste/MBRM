@@ -81,8 +81,8 @@ $offEmbeddedCode
 
 * Scalar and location parameters
 Parameters
-   C(l)        'Purchasable fraction of outflow per location' /'Bear Lake' 0.4, Hyrum 0.2, Porcupine 0.1/
-   B        'Yearly Budget (USD)' /1000000/
+   C(l)        'Purchasable fraction of outflow per location' /'Bear Lake' 0.3, Hyrum 0.15, Porcupine 0.1/
+   B        'Yearly Budget (USD)' /30000/
    S_max(l) 'Maximum storage capacity at each location' /'Bear Lake' 100, Hyrum 100, Porcupine 100/;
 
 * Alias for cumulative time summation (AI-Gemini helped me figure out this alias part)
@@ -92,7 +92,8 @@ Alias(t, tau);
 Variables
    X(t,l) 'The amount of water to buy each month at each location'
    Z      'Total amount of water delivered to the bird refuge in September'
-   H(t,l) 'Cumulative purchased water held at time and location';
+   H(t,l) 'Cumulative purchased water held at time and location'
+   Spent  'The amount of money spent';
 
 * Non-negativity 
 Positive Variable X;
@@ -102,6 +103,7 @@ Equations
    water_held(t,l)         'Cumulative purchased water held at location l through month t'
    obj_func                'Objective: total water delivered in September'
    purchase_limit(t,l)     'Monthly purchase limit'
+   total_spent             'The total amount of money spent'
    budget_limit            'Total yearly budget limit'
    reservoir_capacity(t,l) 'Beginning-of-month reservoir capacity limit';
 
@@ -111,7 +113,8 @@ obj_func..        Z =E= sum(l, H('sep',l));
 
 * Constraints
 purchase_limit(t,l)..     X(t,l) =L= C(l) * O(t,l);
-budget_limit..            sum((t,l), p(t) * X(t,l)) =L= B;
+total_spent..             sum((t,l), p(t) * X(t,l)) =E= Spent;
+budget_limit..            Spent =L= B;
 reservoir_capacity(t,l).. H(t,l) =L= max(0, S_max(l) - S_beg(t,l));
 
 * Create Model
@@ -120,4 +123,4 @@ Model MBRM /all/;
 * Solve Model
 Solve MBRM using LP maximizing Z;
 
-display t, l, O, S_beg, p, C, B, S_max, X.l, H.l, Z.l;
+display t, l, O, S_beg, p, C, B, S_max, X.l, H.l, Z.l, Spent.L;

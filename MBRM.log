@@ -1,5 +1,5 @@
 
---- Job MBRM.gms Start 12/16/26 22:17:02 54.4.0 9a60ae27 DAX-DAC arm 64bit/macOS
+--- Job MBRM.gms Start 12/17/26 19:00:37 54.4.0 9a60ae27 DAX-DAC arm 64bit/macOS
 --- Applying:
     /Library/Frameworks/GAMS.framework/Versions/54/Resources/gmsprmun.txt
     /Users/ammonwallace/Library/Preferences/GAMS/gamsconfig.yaml
@@ -18,7 +18,7 @@ Licensee: Course License                                 G260818+0003Ac-GEN
           Utah State University                                     DCE5615
           225a/gamslice.dat
           1d9a2824-f32d-4897
-          node:25800005 mem:8 cores:8 ipport:62969 v:2                     
+          node:25800005 mem:8 cores:8 ipport:63620 v:2                     
           Course license for use within the course and related course work
           The time-limited license stops working on : Jun 14, 2027
 System information: 8 physical cores and 8 Gb physical memory detected
@@ -27,16 +27,16 @@ GAMS 54.4.0   Copyright (C) 1987-2026 GAMS Development. All rights reserved
 --- MBRM.gms(80) 2 Mb
 --- Initialize embedded library libembconnectcclib64.dylib
 --- Execute embedded library libembconnectcclib64.dylib
---- MBRM.gms(123) 3 Mb
---- Starting execution: elapsed 0:00:01.848
+--- MBRM.gms(126) 3 Mb
+--- Starting execution: elapsed 0:00:01.805
 --- Generating LP model MBRM
---- MBRM.gms(121) 4 Mb
----   83 rows  55 columns  247 non-zeroes
+--- MBRM.gms(124) 4 Mb
+---   57 rows  38 columns  141 non-zeroes
 --- Range statistics (absolute non-zero finite values)
---- RHS       [min, max] : [ 1.000E-01, 1.000E+06] - Zero values observed as well
+--- RHS       [min, max] : [ 4.000E-01, 3.000E+04] - Zero values observed as well
 --- Bound     [min, max] : [        NA,        NA] - Zero values observed as well
---- Matrix    [min, max] : [ 1.000E+00, 9.000E+02]
---- Executing CPLEX (Solvelink=2): elapsed 0:00:01.854
+--- Matrix    [min, max] : [ 1.000E+00, 1.983E+02]
+--- Executing CPLEX (Solvelink=2): elapsed 0:00:01.810
 
 IBM ILOG CPLEX   54.4.0 9a60ae27 Sep 9, 2026           DAC arm 64bit/macOS    
 
@@ -55,19 +55,19 @@ CPXPARAM_MIP_Pool_Capacity                       0
 CPXPARAM_Preprocessing_QCPDuals                  0
 CPXPARAM_MIP_Tolerances_AbsMIPGap                0
 Tried aggregator 1 time.
-LP Presolve eliminated 82 rows and 55 columns.
+LP Presolve eliminated 56 rows and 38 columns.
 All rows and columns eliminated.
-Presolve time = 0.00 sec. (0.03 ticks)
+Presolve time = 0.00 sec. (0.02 ticks)
 
 --- LP status (1): optimal.
---- Cplex Time: 0.00sec (det. 0.07 ticks)
+--- Cplex Time: 0.00sec (det. 0.04 ticks)
 
 
 Optimal solution found
-Objective:           31.500000
+Objective:           21.450000
 
 --- Reading solution for model MBRM
---- Executing after solve: elapsed 0:00:01.947
---- MBRM.gms(123) 4 Mb
+--- Executing after solve: elapsed 0:00:01.887
+--- MBRM.gms(126) 4 Mb
 *** Status: Normal completion
---- Job MBRM.gms Stop 12/16/26 22:17:04 elapsed 0:00:01.985
+--- Job MBRM.gms Stop 12/17/26 19:00:39 elapsed 0:00:01.938
