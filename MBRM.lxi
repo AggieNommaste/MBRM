@@ -1,19 +1,19 @@
 B 3 C o m p i l a t i o n
-B 104 Equation Listing    SOLVE MBRM Using LP From line 125
+B 104 Equation Listing    SOLVE MBRM Using LP From line 130
 D 107 water_held
 D 118 obj_func
 D 123 purchase_limit
 D 134 total_spent
 D 139 budget_limit
 D 144 reservoir_capacity
-B 156 Column Listing      SOLVE MBRM Using LP From line 125
+B 156 Column Listing      SOLVE MBRM Using LP From line 130
 E 159 X
 E 196 Z
 E 203 H
 E 222 Spent
-B 231 Range Statistics    SOLVE MBRM Using LP From line 125
-B 242 Model Statistics    SOLVE MBRM Using LP From line 125
-B 255 Solution Report     SOLVE MBRM Using LP From line 125
+B 231 Range Statistics    SOLVE MBRM Using LP From line 130
+B 242 Model Statistics    SOLVE MBRM Using LP From line 130
+B 255 Solution Report     SOLVE MBRM Using LP From line 130
 F 286 water_held
 F 311 obj_func
 F 315 purchase_limit

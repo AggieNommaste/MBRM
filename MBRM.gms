@@ -41,7 +41,8 @@ Sets
 Parameters
    O(t,l)     'Outflow from location l in month t'
    S_beg(t,l) 'Beginning of month storage at location l in month t'
-   p(t)       'Price per unit of water in month t (USD)';
+   p(t)       'Price per unit of water in month t (USD)'
+   C(t)       'Purchasable probability of outflow in month t';
 
 * Cross-platform Excel import using GAMS Connect; works on both Windows and macOS.
 * (AI-Gemini helped me figure how to make this compatable for macOS and mindows)
@@ -75,13 +76,17 @@ $onEmbeddedCode Connect:
         range: cost!A1
         rowDimension: 1
         columnDimension: 0
+      - name: C
+        type: par
+        range: probability_of_sell!A1
+        rowDimension: 1
+        columnDimension: 0
 - GAMSWriter:
     symbols: all
 $offEmbeddedCode
 
 * Scalar and location parameters
 Parameters
-   C(l)        'Purchasable fraction of outflow per location' /'Bear Lake' 0.3, Hyrum 0.15, Porcupine 0.1/
    B        'Yearly Budget (USD)' /30000/
    S_max(l) 'Maximum storage capacity at each location (ac-ft)' /'Bear Lake' 1421000, Hyrum 18685, Porcupine 15000/;
    
@@ -113,7 +118,7 @@ water_held(t,l).. H(t,l) =E= sum(tau$(ord(tau) <= ord(t)), X(tau,l));
 obj_func..        Z =E= sum(l, H('sep',l));
 
 * Constraints
-purchase_limit(t,l)..     X(t,l) =L= C(l) * O(t,l);
+purchase_limit(t,l)..     X(t,l) =L= C(t) * O(t,l);
 total_spent..             sum((t,l), p(t) * X(t,l)) =E= Spent;
 budget_limit..            Spent =L= B;
 reservoir_capacity(t,l).. H(t,l) =L= max(0, S_max(l) - S_beg(t,l));
