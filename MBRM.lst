@@ -1,4 +1,4 @@
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 19:00:37 Page 1
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:38:22 Page 1
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
 C o m p i l a t i o n
 
@@ -54,53 +54,54 @@ C o m p i l a t i o n
   83  Parameters
   84     C(l)        'Purchasable fraction of outflow per location' /'Bear Lake' 0.3, Hyrum 0.15, Porcupine 0.1/
   85     B        'Yearly Budget (USD)' /30000/
-  86     S_max(l) 'Maximum storage capacity at each location' /'Bear Lake' 100, Hyrum 100, Porcupine 100/;
+  86     S_max(l) 'Maximum storage capacity at each location (ac-ft)' /'Bear Lake' 1421000, Hyrum 18685, Porcupine 15000/;
   87   
-  88  * Alias for cumulative time summation (AI-Gemini helped me figure out this alias part)
-  89  Alias(t, tau);
-  90   
-  91  * Define Variables
-  92  Variables
-  93     X(t,l) 'The amount of water to buy each month at each location'
-  94     Z      'Total amount of water delivered to the bird refuge in September'
-  95     H(t,l) 'Cumulative purchased water held at time and location'
-  96     Spent  'The amount of money spent';
-  97   
-  98  * Non-negativity
-  99  Positive Variable X;
- 100   
- 101  * Define Equations
- 102  Equations
- 103     water_held(t,l)         'Cumulative purchased water held at location l through month t'
- 104     obj_func                'Objective: total water delivered in September'
- 105     purchase_limit(t,l)     'Monthly purchase limit'
- 106     total_spent             'The total amount of money spent'
- 107     budget_limit            'Total yearly budget limit'
- 108     reservoir_capacity(t,l) 'Beginning-of-month reservoir capacity limit';
- 109   
- 110  * Cumulative Held Water & Objective Function
- 111  water_held(t,l).. H(t,l) =E= sum(tau$(ord(tau) <= ord(t)), X(tau,l));
- 112  obj_func..        Z =E= sum(l, H('sep',l));
- 113   
- 114  * Constraints
- 115  purchase_limit(t,l)..     X(t,l) =L= C(l) * O(t,l);
- 116  total_spent..             sum((t,l), p(t) * X(t,l)) =E= Spent;
- 117  budget_limit..            Spent =L= B;
- 118  reservoir_capacity(t,l).. H(t,l) =L= max(0, S_max(l) - S_beg(t,l));
- 119   
- 120  * Create Model
- 121  Model MBRM /all/;
- 122   
- 123  * Solve Model
- 124  Solve MBRM using LP maximizing Z;
- 125   
- 126  display t, l, O, S_beg, p, C, B, S_max, X.l, H.l, Z.l, Spent.L;
+  88   
+  89  * Alias for cumulative time summation (AI-Gemini helped me figure out this alias part)
+  90  Alias(t, tau);
+  91   
+  92  * Define Variables
+  93  Variables
+  94     X(t,l)  'The amount of water to buy each month at each location'
+  95     Z       'Total amount of water delivered to the bird refuge in September'
+  96     H(t,l)  'Cumulative purchased water held at time and location'
+  97     Spent   'The amount of money spent';
+  98   
+  99  * Non-negativity
+ 100  Positive Variable X;
+ 101   
+ 102  * Define Equations
+ 103  Equations
+ 104     water_held(t,l)         'Cumulative purchased water held at location l through month t'
+ 105     obj_func                'Objective: total water delivered in September'
+ 106     purchase_limit(t,l)     'Monthly purchase limit'
+ 107     total_spent             'The total amount of money spent'
+ 108     budget_limit            'Total yearly budget limit'
+ 109     reservoir_capacity(t,l) 'Beginning-of-month reservoir capacity limit';
+ 110   
+ 111  * Cumulative Held Water & Objective Function
+ 112  water_held(t,l).. H(t,l) =E= sum(tau$(ord(tau) <= ord(t)), X(tau,l));
+ 113  obj_func..        Z =E= sum(l, H('sep',l));
+ 114   
+ 115  * Constraints
+ 116  purchase_limit(t,l)..     X(t,l) =L= C(l) * O(t,l);
+ 117  total_spent..             sum((t,l), p(t) * X(t,l)) =E= Spent;
+ 118  budget_limit..            Spent =L= B;
+ 119  reservoir_capacity(t,l).. H(t,l) =L= max(0, S_max(l) - S_beg(t,l));
+ 120   
+ 121  * Create Model
+ 122  Model MBRM /all/;
+ 123   
+ 124  * Solve Model
+ 125  Solve MBRM using LP maximizing Z;
+ 126   
+ 127  display t, l, O, S_beg, p, C, B, S_max, X.l, H.l, Z.l, Spent.L;
 
 
-COMPILATION TIME     =        1.801 SECONDS      3 MB  54.4.0 9a60ae27 DAX-DAC
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 19:00:37 Page 2
+COMPILATION TIME     =        2.077 SECONDS      3 MB  54.4.0 9a60ae27 DAX-DAC
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:38:22 Page 2
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
-Equation Listing    SOLVE MBRM Using LP From line 124
+Equation Listing    SOLVE MBRM Using LP From line 125
 
 
 ---- water_held  =E=  Cumulative purchased water held at location l through month t
@@ -121,11 +122,11 @@ obj_func..  Z - H(sep,Bear Lake) - H(sep,Hyrum) - H(sep,Porcupine) =E= 0 ; (LHS 
 
 ---- purchase_limit  =L=  Monthly purchase limit
 
-purchase_limit(apr,Bear Lake)..  X(apr,Bear Lake) =L= 1.2 ; (LHS = 0)
+purchase_limit(apr,Bear Lake)..  X(apr,Bear Lake) =L= 1660.785 ; (LHS = 0)
      
-purchase_limit(apr,Hyrum)..  X(apr,Hyrum) =L= 0.6 ; (LHS = 0)
+purchase_limit(apr,Hyrum)..  X(apr,Hyrum) =L= 1862.5065 ; (LHS = 0)
      
-purchase_limit(apr,Porcupine)..  X(apr,Porcupine) =L= 0.4 ; (LHS = 0)
+purchase_limit(apr,Porcupine)..  X(apr,Porcupine) =L= 0 ; (LHS = 0)
      
 REMAINING 15 ENTRIES SKIPPED
 
@@ -142,17 +143,17 @@ budget_limit..  Spent =L= 30000 ; (LHS = 0)
 
 ---- reservoir_capacity  =L=  Beginning-of-month reservoir capacity limit
 
-reservoir_capacity(apr,Bear Lake)..  H(apr,Bear Lake) =L= 92 ; (LHS = 0)
+reservoir_capacity(apr,Bear Lake)..  H(apr,Bear Lake) =L= 648155.56 ; (LHS = 0)
      
-reservoir_capacity(apr,Hyrum)..  H(apr,Hyrum) =L= 92 ; (LHS = 0)
+reservoir_capacity(apr,Hyrum)..  H(apr,Hyrum) =L= 5351.9 ; (LHS = 0)
      
-reservoir_capacity(apr,Porcupine)..  H(apr,Porcupine) =L= 92 ; (LHS = 0)
+reservoir_capacity(apr,Porcupine)..  H(apr,Porcupine) =L= 4780.51 ; (LHS = 0)
      
 REMAINING 15 ENTRIES SKIPPED
 
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 19:00:37 Page 3
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:38:22 Page 3
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
-Column Listing      SOLVE MBRM Using LP From line 124
+Column Listing      SOLVE MBRM Using LP From line 125
 
 
 ---- X  The amount of water to buy each month at each location
@@ -225,20 +226,20 @@ Spent
        -1       total_spent
         1       budget_limit
 
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 19:00:37 Page 4
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:38:22 Page 4
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
-Range Statistics    SOLVE MBRM Using LP From line 124
+Range Statistics    SOLVE MBRM Using LP From line 125
 
 
 RANGE STATISTICS (ABSOLUTE NON-ZERO FINITE VALUES)
 
-RHS       [min, max] : [ 4.000E-01, 3.000E+04] - Zero values observed as well
+RHS       [min, max] : [ 6.434E+01, 6.620E+05] - Zero values observed as well
 Bound     [min, max] : [        NA,        NA] - Zero values observed as well
 Matrix    [min, max] : [ 1.000E+00, 1.983E+02]
 
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 19:00:37 Page 5
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:38:22 Page 5
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
-Model Statistics    SOLVE MBRM Using LP From line 124
+Model Statistics    SOLVE MBRM Using LP From line 125
 
 
 MODEL STATISTICS
@@ -248,21 +249,21 @@ BLOCKS OF VARIABLES           4     SINGLE VARIABLES           38
 NON ZERO ELEMENTS           141
 
 
-GENERATION TIME      =        0.005 SECONDS      4 MB  54.4.0 9a60ae27 DAX-DAC
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 19:00:37 Page 6
+GENERATION TIME      =        0.007 SECONDS      4 MB  54.4.0 9a60ae27 DAX-DAC
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:38:22 Page 6
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
-Solution Report     SOLVE MBRM Using LP From line 124
+Solution Report     SOLVE MBRM Using LP From line 125
 
 
                S O L V E      S U M M A R Y
 
      MODEL   MBRM                OBJECTIVE  Z
      TYPE    LP                  DIRECTION  MAXIMIZE
-     SOLVER  CPLEX               FROM LINE  124
+     SOLVER  CPLEX               FROM LINE  125
 
 **** SOLVER STATUS     1 Normal Completion
 **** MODEL STATUS      1 Optimal
-**** OBJECTIVE VALUE               21.4500
+**** OBJECTIVE VALUE             3963.6067
 
  RESOURCE USAGE, LIMIT          0.005 10000000000.000
  ITERATION COUNT, LIMIT         0    2147483647
@@ -275,11 +276,11 @@ Solution Report     SOLVE MBRM Using LP From line 124
 
 
 --- LP status (1): optimal.
---- Cplex Time: 0.00sec (det. 0.04 ticks)
+--- Cplex Time: 0.01sec (det. 0.05 ticks)
 
 
 Optimal solution found
-Objective:           21.450000
+Objective:         3963.606651
 
 
 ---- EQU water_held  Cumulative purchased water held at location l through month t
@@ -315,29 +316,29 @@ sep .Porcupine          .              .              .             1.0000
 
                       LOWER          LEVEL          UPPER         MARGINAL
 
-apr .Bear Lake        -INF            1.2000         1.2000         1.0000      
-apr .Hyrum            -INF            0.6000         0.6000         1.0000      
-apr .Porcupine        -INF            0.4000         0.4000         1.0000      
-may .Bear Lake        -INF            1.5000         1.5000         1.0000      
-may .Hyrum            -INF            0.7500         0.7500         1.0000      
-may .Porcupine        -INF            0.5000         0.5000         1.0000      
-jun .Bear Lake        -INF            1.8000         1.8000         1.0000      
-jun .Hyrum            -INF            0.9000         0.9000         1.0000      
-jun .Porcupine        -INF            0.6000         0.6000         1.0000      
-july.Bear Lake        -INF            2.1000         2.1000         1.0000      
-july.Hyrum            -INF            1.0500         1.0500         1.0000      
-july.Porcupine        -INF            0.7000         0.7000         1.0000      
-aug .Bear Lake        -INF            2.4000         2.4000         1.0000      
-aug .Hyrum            -INF            1.2000         1.2000         1.0000      
-aug .Porcupine        -INF            0.8000         0.8000         1.0000      
-sep .Bear Lake        -INF            2.7000         2.7000         1.0000      
-sep .Hyrum            -INF            1.3500         1.3500         1.0000      
-sep .Porcupine        -INF            0.9000         0.9000         1.0000      
+apr .Bear Lake        -INF         1660.7850      1660.7850         0.9682      
+apr .Hyrum            -INF         1862.5065      1862.5065         0.9682      
+apr .Porcupine        -INF             .              .             0.9682      
+may .Bear Lake        -INF             .          3744.7440          .          
+may .Hyrum            -INF             .          2421.2970          .          
+may .Porcupine        -INF             .          2588.4900          .          
+jun .Bear Lake        -INF             .          9408.6780          .          
+jun .Hyrum            -INF             .          1352.7090          .          
+jun .Porcupine        -INF             .           269.9400          .          
+july.Bear Lake        -INF             .         18218.7660          .          
+july.Hyrum            -INF             .           855.5310          .          
+july.Porcupine        -INF             .            64.3400          .          
+aug .Bear Lake        -INF             .         16813.4730          .          
+aug .Hyrum            -INF             .           747.5730          .          
+aug .Porcupine        -INF             .           259.5100          .          
+sep .Bear Lake        -INF          259.3252      9585.1890          .          
+sep .Hyrum            -INF             .           304.9005          .          
+sep .Porcupine        -INF          180.9900       180.9900         EPS         
 
                            LOWER          LEVEL          UPPER         MARGINAL
 
----- EQU total_spe~          .              .              .             EPS         
----- EQU budget_li~        -INF         2110.3747     30000.0000          .          
+---- EQU total_spe~          .              .              .             0.0184      
+---- EQU budget_li~        -INF        30000.0000     30000.0000         0.0184      
 
   total_spent  The total amount of money spent
   budget_limit  Total yearly budget limit
@@ -346,51 +347,51 @@ sep .Porcupine        -INF            0.9000         0.9000         1.0000
 
                       LOWER          LEVEL          UPPER         MARGINAL
 
-apr .Bear Lake        -INF            1.2000        92.0000          .          
-apr .Hyrum            -INF            0.6000        92.0000          .          
-apr .Porcupine        -INF            0.4000        92.0000          .          
-may .Bear Lake        -INF            2.7000        92.0000          .          
-may .Hyrum            -INF            1.3500        92.0000          .          
-may .Porcupine        -INF            0.9000        92.0000          .          
-jun .Bear Lake        -INF            4.5000        93.0000          .          
-jun .Hyrum            -INF            2.2500        93.0000          .          
-jun .Porcupine        -INF            1.5000        93.0000          .          
-july.Bear Lake        -INF            6.6000        94.0000          .          
-july.Hyrum            -INF            3.3000        94.0000          .          
-july.Porcupine        -INF            2.2000        94.0000          .          
-aug .Bear Lake        -INF            9.0000        95.0000          .          
-aug .Hyrum            -INF            4.5000        95.0000          .          
-aug .Porcupine        -INF            3.0000        95.0000          .          
-sep .Bear Lake        -INF           11.7000        96.0000          .          
-sep .Hyrum            -INF            5.8500        96.0000          .          
-sep .Porcupine        -INF            3.9000        96.0000          .          
+apr .Bear Lake        -INF         1660.7850    648155.5600          .          
+apr .Hyrum            -INF         1862.5065      5351.9000          .          
+apr .Porcupine        -INF             .          4780.5100          .          
+may .Bear Lake        -INF         1660.7850    597151.8800          .          
+may .Hyrum            -INF         1862.5065      4474.9600          .          
+may .Porcupine        -INF             .          2716.0500          .          
+jun .Bear Lake        -INF         1660.7850    548623.6100          .          
+jun .Hyrum            -INF         1862.5065      5002.2200          .          
+jun .Porcupine        -INF             .          3149.5200          .          
+july.Bear Lake        -INF         1660.7850    568110.2200          .          
+july.Hyrum            -INF         1862.5065      8254.0700          .          
+july.Porcupine        -INF             .          5043.4200          .          
+aug .Bear Lake        -INF         1660.7850    620380.3800          .          
+aug .Hyrum            -INF         1862.5065     12164.4200          .          
+aug .Porcupine        -INF             .          8011.5100          .          
+sep .Bear Lake        -INF         1920.1102    662039.1300          .          
+sep .Hyrum            -INF         1862.5065     13448.8500          .          
+sep .Porcupine        -INF          180.9900      8891.4400          .          
 
 ---- VAR X  The amount of water to buy each month at each location
 
                       LOWER          LEVEL          UPPER         MARGINAL
 
-apr .Bear Lake          .             1.2000        +INF             .          
-apr .Hyrum              .             0.6000        +INF             .          
-apr .Porcupine          .             0.4000        +INF             .          
-may .Bear Lake          .             1.5000        +INF             .          
-may .Hyrum              .             0.7500        +INF             .          
-may .Porcupine          .             0.5000        +INF             .          
-jun .Bear Lake          .             1.8000        +INF             .          
-jun .Hyrum              .             0.9000        +INF             .          
-jun .Porcupine          .             0.6000        +INF             .          
-july.Bear Lake          .             2.1000        +INF             .          
-july.Hyrum              .             1.0500        +INF             .          
-july.Porcupine          .             0.7000        +INF             .          
-aug .Bear Lake          .             2.4000        +INF             .          
-aug .Hyrum              .             1.2000        +INF             .          
-aug .Porcupine          .             0.8000        +INF             .          
-sep .Bear Lake          .             2.7000        +INF             .          
-sep .Hyrum              .             1.3500        +INF             .          
-sep .Porcupine          .             0.9000        +INF             .          
+apr .Bear Lake          .          1660.7850        +INF             .          
+apr .Hyrum              .          1862.5065        +INF             .          
+apr .Porcupine          .              .            +INF             .          
+may .Bear Lake          .              .            +INF           -0.4533      
+may .Hyrum              .              .            +INF           -0.4533      
+may .Porcupine          .              .            +INF           -0.4533      
+jun .Bear Lake          .              .            +INF           -1.1077      
+jun .Hyrum              .              .            +INF           -1.1077      
+jun .Porcupine          .              .            +INF           -1.1077      
+july.Bear Lake          .              .            +INF           -2.6496      
+july.Hyrum              .              .            +INF           -2.6496      
+july.Porcupine          .              .            +INF           -2.6496      
+aug .Bear Lake          .              .            +INF           -1.0047      
+aug .Hyrum              .              .            +INF           -1.0047      
+aug .Porcupine          .              .            +INF           -1.0047      
+sep .Bear Lake          .           259.3252        +INF             .          
+sep .Hyrum              .              .            +INF            EPS         
+sep .Porcupine          .           180.9900        +INF             .          
 
                            LOWER          LEVEL          UPPER         MARGINAL
 
----- VAR Z                 -INF           21.4500        +INF             .          
+---- VAR Z                 -INF         3963.6067        +INF             .          
 
   Z  Total amount of water delivered to the bird refuge in September
 
@@ -398,28 +399,28 @@ sep .Porcupine          .             0.9000        +INF             .
 
                       LOWER          LEVEL          UPPER         MARGINAL
 
-apr .Bear Lake        -INF            1.2000        +INF             .          
-apr .Hyrum            -INF            0.6000        +INF             .          
-apr .Porcupine        -INF            0.4000        +INF             .          
-may .Bear Lake        -INF            2.7000        +INF             .          
-may .Hyrum            -INF            1.3500        +INF             .          
-may .Porcupine        -INF            0.9000        +INF             .          
-jun .Bear Lake        -INF            4.5000        +INF             .          
-jun .Hyrum            -INF            2.2500        +INF             .          
-jun .Porcupine        -INF            1.5000        +INF             .          
-july.Bear Lake        -INF            6.6000        +INF             .          
-july.Hyrum            -INF            3.3000        +INF             .          
-july.Porcupine        -INF            2.2000        +INF             .          
-aug .Bear Lake        -INF            9.0000        +INF             .          
-aug .Hyrum            -INF            4.5000        +INF             .          
-aug .Porcupine        -INF            3.0000        +INF             .          
-sep .Bear Lake        -INF           11.7000        +INF             .          
-sep .Hyrum            -INF            5.8500        +INF             .          
-sep .Porcupine        -INF            3.9000        +INF             .          
+apr .Bear Lake        -INF         1660.7850        +INF             .          
+apr .Hyrum            -INF         1862.5065        +INF             .          
+apr .Porcupine        -INF             .            +INF             .          
+may .Bear Lake        -INF         1660.7850        +INF             .          
+may .Hyrum            -INF         1862.5065        +INF             .          
+may .Porcupine        -INF             .            +INF             .          
+jun .Bear Lake        -INF         1660.7850        +INF             .          
+jun .Hyrum            -INF         1862.5065        +INF             .          
+jun .Porcupine        -INF             .            +INF             .          
+july.Bear Lake        -INF         1660.7850        +INF             .          
+july.Hyrum            -INF         1862.5065        +INF             .          
+july.Porcupine        -INF             .            +INF             .          
+aug .Bear Lake        -INF         1660.7850        +INF             .          
+aug .Hyrum            -INF         1862.5065        +INF             .          
+aug .Porcupine        -INF             .            +INF             .          
+sep .Bear Lake        -INF         1920.1102        +INF             .          
+sep .Hyrum            -INF         1862.5065        +INF             .          
+sep .Porcupine        -INF          180.9900        +INF             .          
 
                            LOWER          LEVEL          UPPER         MARGINAL
 
----- VAR Spent             -INF         2110.3747        +INF             .          
+---- VAR Spent             -INF        30000.0000        +INF             .          
 
   Spent  The amount of money spent
 
@@ -427,91 +428,87 @@ sep .Porcupine        -INF            3.9000        +INF             .
 **** REPORT SUMMARY :        0     NONOPT
                              0 INFEASIBLE
                              0  UNBOUNDED
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 19:00:37 Page 7
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:38:22 Page 7
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
 E x e c u t i o n
 
 
-----    126 SET t  month
+----    127 SET t  month
 
 apr ,    may ,    jun ,    july,    aug ,    sep 
 
 
-----    126 SET l  location of water
+----    127 SET l  location of water
 
 Bear Lake,    Hyrum    ,    Porcupine
 
 
-----    126 PARAMETER O  Outflow from location l in month t
+----    127 PARAMETER O  Outflow from location l in month t
 
        Bear Lake       Hyrum   Porcupine
 
-apr        4.000       4.000       4.000
-may        5.000       5.000       5.000
-jun        6.000       6.000       6.000
-july       7.000       7.000       7.000
-aug        8.000       8.000       8.000
-sep        9.000       9.000       9.000
+apr     5535.950   12416.710
+may    12482.480   16141.980   25884.900
+jun    31362.260    9018.060    2699.400
+july   60729.220    5703.540     643.400
+aug    56044.910    4983.820    2595.100
+sep    31950.630    2032.670    1809.900
 
 
-----    126 PARAMETER S_beg  Beginning of month storage at location l in month t
+----    127 PARAMETER S_beg  Beginning of month storage at location l in month t
 
        Bear Lake       Hyrum   Porcupine
 
-apr        8.000       8.000       8.000
-may        8.000       8.000       8.000
-jun        7.000       7.000       7.000
-july       6.000       6.000       6.000
-aug        5.000       5.000       5.000
-sep        4.000       4.000       4.000
+apr   772844.440   13333.100   10219.490
+may   823848.120   14210.040   12283.950
+jun   872376.390   13682.780   11850.480
+july  852889.780   10430.930    9956.580
+aug   800619.620    6520.580    6988.490
+sep   758960.870    5236.150    6108.560
 
 
-----    126 PARAMETER p  Price per unit of water in month t (USD)
+----    127 PARAMETER p  Price per unit of water in month t (USD)
 
 apr    1.725,    may   78.960,    jun  114.510,    july 198.285,    aug  108.915,    sep   54.330
 
 
-----    126 PARAMETER C  Purchasable fraction of outflow per location
+----    127 PARAMETER C  Purchasable fraction of outflow per location
 
 Bear Lake 0.300,    Hyrum     0.150,    Porcupine 0.100
 
 
-----    126 PARAMETER B                    =    30000.000  Yearly Budget (USD)
+----    127 PARAMETER B                    =    30000.000  Yearly Budget (USD)
 
-----    126 PARAMETER S_max  Maximum storage capacity at each location
+----    127 PARAMETER S_max  Maximum storage capacity at each location (ac-ft)
 
-Bear Lake 100.000,    Hyrum     100.000,    Porcupine 100.000
-
-
-----    126 VARIABLE X.L  The amount of water to buy each month at each location
-
-       Bear Lake       Hyrum   Porcupine
-
-apr        1.200       0.600       0.400
-may        1.500       0.750       0.500
-jun        1.800       0.900       0.600
-july       2.100       1.050       0.700
-aug        2.400       1.200       0.800
-sep        2.700       1.350       0.900
+Bear Lake 1421000.000,    Hyrum       18685.000,    Porcupine   15000.000
 
 
-----    126 VARIABLE H.L  Cumulative purchased water held at time and location
+----    127 VARIABLE X.L  The amount of water to buy each month at each location
 
        Bear Lake       Hyrum   Porcupine
 
-apr        1.200       0.600       0.400
-may        2.700       1.350       0.900
-jun        4.500       2.250       1.500
-july       6.600       3.300       2.200
-aug        9.000       4.500       3.000
-sep       11.700       5.850       3.900
+apr     1660.785    1862.506
+sep      259.325                 180.990
 
 
-----    126 VARIABLE Z.L                   =       21.450  Total amount of water delivered to the bird refuge in September
-            VARIABLE Spent.L               =     2110.375  The amount of money spent
+----    127 VARIABLE H.L  Cumulative purchased water held at time and location
+
+       Bear Lake       Hyrum   Porcupine
+
+apr     1660.785    1862.506
+may     1660.785    1862.506
+jun     1660.785    1862.506
+july    1660.785    1862.506
+aug     1660.785    1862.506
+sep     1920.110    1862.506     180.990
 
 
-EXECUTION TIME       =        0.082 SECONDS      4 MB  54.4.0 9a60ae27 DAX-DAC
+----    127 VARIABLE Z.L                   =     3963.607  Total amount of water delivered to the bird refuge in September
+            VARIABLE Spent.L               =    30000.000  The amount of money spent
+
+
+EXECUTION TIME       =        0.126 SECONDS      4 MB  54.4.0 9a60ae27 DAX-DAC
 
 
 USER: Course License                                 G260818+0003Ac-GEN

@@ -83,17 +83,18 @@ $offEmbeddedCode
 Parameters
    C(l)        'Purchasable fraction of outflow per location' /'Bear Lake' 0.3, Hyrum 0.15, Porcupine 0.1/
    B        'Yearly Budget (USD)' /30000/
-   S_max(l) 'Maximum storage capacity at each location' /'Bear Lake' 100, Hyrum 100, Porcupine 100/;
+   S_max(l) 'Maximum storage capacity at each location (ac-ft)' /'Bear Lake' 1421000, Hyrum 18685, Porcupine 15000/;
+   
 
 * Alias for cumulative time summation (AI-Gemini helped me figure out this alias part)
 Alias(t, tau);
 
 * Define Variables 
 Variables
-   X(t,l) 'The amount of water to buy each month at each location'
-   Z      'Total amount of water delivered to the bird refuge in September'
-   H(t,l) 'Cumulative purchased water held at time and location'
-   Spent  'The amount of money spent';
+   X(t,l)  'The amount of water to buy each month at each location'
+   Z       'Total amount of water delivered to the bird refuge in September'
+   H(t,l)  'Cumulative purchased water held at time and location'
+   Spent   'The amount of money spent';
 
 * Non-negativity 
 Positive Variable X;
