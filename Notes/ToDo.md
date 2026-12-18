@@ -1,11 +1,11 @@
 ## Ammon
-- [] find $/ac-ft of water during each month
+- [x] find $/ac-ft of water during each month
 - [x] build the water model
-- [] Put the results in the report
+- [x] Put the results in the report
 ### After model
-- [] Write Thesis
-- [] Write Abstract
-- [] Edit Technical Content
+- [x] Write Thesis
+- [x] Write Abstract
+- [x] Edit Technical Content
 - [] Write conculsion
 
 ### After report is finish
