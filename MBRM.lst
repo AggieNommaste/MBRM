@@ -1,4 +1,4 @@
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:50:11 Page 1
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:55:58 Page 1
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
 C o m p i l a t i o n
 
@@ -98,8 +98,8 @@ C o m p i l a t i o n
  132  display t, l, O, S_beg, p, C, B, S_max, X.l, H.l, Z.l, Spent.L;
 
 
-COMPILATION TIME     =        1.930 SECONDS      3 MB  54.4.0 9a60ae27 DAX-DAC
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:50:11 Page 2
+COMPILATION TIME     =        1.905 SECONDS      3 MB  54.4.0 9a60ae27 DAX-DAC
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:55:58 Page 2
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
 Equation Listing    SOLVE MBRM Using LP From line 130
 
@@ -151,7 +151,7 @@ reservoir_capacity(apr,Porcupine)..  H(apr,Porcupine) =L= 4780.51 ; (LHS = 0)
      
 REMAINING 15 ENTRIES SKIPPED
 
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:50:11 Page 3
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:55:58 Page 3
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
 Column Listing      SOLVE MBRM Using LP From line 130
 
@@ -226,7 +226,7 @@ Spent
        -1       total_spent
         1       budget_limit
 
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:50:11 Page 4
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:55:58 Page 4
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
 Range Statistics    SOLVE MBRM Using LP From line 130
 
@@ -237,7 +237,7 @@ RHS       [min, max] : [ 1.810E+02, 6.620E+05] - Zero values observed as well
 Bound     [min, max] : [        NA,        NA] - Zero values observed as well
 Matrix    [min, max] : [ 1.000E+00, 1.983E+02]
 
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:50:11 Page 5
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:55:58 Page 5
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
 Model Statistics    SOLVE MBRM Using LP From line 130
 
@@ -249,8 +249,8 @@ BLOCKS OF VARIABLES           4     SINGLE VARIABLES           38
 NON ZERO ELEMENTS           141
 
 
-GENERATION TIME      =        0.005 SECONDS      4 MB  54.4.0 9a60ae27 DAX-DAC
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:50:11 Page 6
+GENERATION TIME      =        0.006 SECONDS      4 MB  54.4.0 9a60ae27 DAX-DAC
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:55:58 Page 6
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
 Solution Report     SOLVE MBRM Using LP From line 130
 
@@ -428,7 +428,7 @@ sep .Porcupine        -INF          180.9900        +INF             .
 **** REPORT SUMMARY :        0     NONOPT
                              0 INFEASIBLE
                              0  UNBOUNDED
-GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:50:11 Page 7
+GAMS 54.4.0  9a60ae27 Sep 9, 2026           DAX-DAC arm 64bit/macOS - 12/17/26 20:55:58 Page 7
 G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
 E x e c u t i o n
 
@@ -508,7 +508,7 @@ sep      416.221     824.103     180.990
             VARIABLE Spent.L               =    30000.000  The amount of money spent
 
 
-EXECUTION TIME       =        0.092 SECONDS      4 MB  54.4.0 9a60ae27 DAX-DAC
+EXECUTION TIME       =        0.108 SECONDS      4 MB  54.4.0 9a60ae27 DAX-DAC
 
 
 USER: Course License                                 G260818+0003Ac-GEN

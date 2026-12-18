@@ -1,5 +1,5 @@
 
---- Job MBRM.gms Start 12/17/26 20:50:11 54.4.0 9a60ae27 DAX-DAC arm 64bit/macOS
+--- Job MBRM.gms Start 12/17/26 20:55:58 54.4.0 9a60ae27 DAX-DAC arm 64bit/macOS
 --- Applying:
     /Library/Frameworks/GAMS.framework/Versions/54/Resources/gmsprmun.txt
     /Users/ammonwallace/Library/Preferences/GAMS/gamsconfig.yaml
@@ -18,7 +18,7 @@ Licensee: Course License                                 G260818+0003Ac-GEN
           Utah State University                                     DCE5615
           225a/gamslice.dat
           1d9a2824-f32d-4897
-          node:25800005 mem:8 cores:8 ipport:50428 v:2                     
+          node:25800005 mem:8 cores:8 ipport:50540 v:2                     
           Course license for use within the course and related course work
           The time-limited license stops working on : Jun 14, 2027
 System information: 8 physical cores and 8 Gb physical memory detected
@@ -28,7 +28,7 @@ GAMS 54.4.0   Copyright (C) 1987-2026 GAMS Development. All rights reserved
 --- Initialize embedded library libembconnectcclib64.dylib
 --- Execute embedded library libembconnectcclib64.dylib
 --- MBRM.gms(132) 3 Mb
---- Starting execution: elapsed 0:00:01.934
+--- Starting execution: elapsed 0:00:01.909
 --- Generating LP model MBRM
 --- MBRM.gms(130) 4 Mb
 ---   57 rows  38 columns  141 non-zeroes
@@ -36,7 +36,7 @@ GAMS 54.4.0   Copyright (C) 1987-2026 GAMS Development. All rights reserved
 --- RHS       [min, max] : [ 1.810E+02, 6.620E+05] - Zero values observed as well
 --- Bound     [min, max] : [        NA,        NA] - Zero values observed as well
 --- Matrix    [min, max] : [ 1.000E+00, 1.983E+02]
---- Executing CPLEX (Solvelink=2): elapsed 0:00:01.939
+--- Executing CPLEX (Solvelink=2): elapsed 0:00:01.915
 
 IBM ILOG CPLEX   54.4.0 9a60ae27 Sep 9, 2026           DAC arm 64bit/macOS    
 
@@ -67,7 +67,7 @@ Optimal solution found
 Objective:         1421.313896
 
 --- Reading solution for model MBRM
---- Executing after solve: elapsed 0:00:02.026
+--- Executing after solve: elapsed 0:00:02.017
 --- MBRM.gms(132) 4 Mb
 *** Status: Normal completion
---- Job MBRM.gms Stop 12/17/26 20:50:13 elapsed 0:00:02.077
+--- Job MBRM.gms Stop 12/17/26 20:56:00 elapsed 0:00:02.067
